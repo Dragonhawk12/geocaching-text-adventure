@@ -325,6 +325,11 @@ while game_running:
         elif tott == "magnet" and answer == "Use TOTT" or tott == "magnet" and answer == "Use Tott" or tott == "magnet" and answer == "use tott":
             print("~~~~")
             print("You attempt to use the magnet to fish the object out of the PVC pipe. Unfortunately, the object does not seem to be magnetic. Try a different TOTT.")
+
+        elif tott == "none" and answer == "Use TOTT" or tott == "none" and answer == "Use Tott" or tott == "none" and answer == "use tott":
+            print("~~~~")
+            print("You don't have a TOTT!")
+            
         else:
             print("~~~~")
             print("Invalid command")
@@ -346,6 +351,7 @@ while game_running:
 
             if answer == "restart" or answer == "Restart":
                 useTott = "no"
+                tott = "none"
                 room = "entrance"
             else:
                 print("~~~~")
@@ -394,9 +400,9 @@ while game_running:
 
         if answer == "Open bottle" or answer == 'open bottle':
             print("~~~~")
-            print("You open the pill bottle. Inside is a slip of paper that reads 'Decoy Cache! Sorry! Keep looking!")
+            print("You open the pill bottle. Inside is a slip of paper that reads 'Decoy cache! Sorry! Keep looking!")
             print("")
-            print("Possible commands: 'Back' to go back")
+            print("Possible commands: 'Back' to go back to ground zero")
             print("")
 
             answer = input('Enter command: ')
@@ -410,11 +416,58 @@ while game_running:
             print("Invalid command.")
 
     #Cache 2 Log
-    
-    
+    if room == "cache2Log":
+        print("~~~~")
+        print("You inspect the fallen log and find a small tupperware container.")
+        print("")
+        print("Possible commands: 'Open Tupperware' to open the tupperware container.")
+        print("")
+
+        answer = input("Enter command: ")
+        if answer == 'Open tupperware' or answer == 'open tupperware':
+            print("~~~~")
+            print("You open the tupperware container. Inside is a slip of paper that reads 'Decoy cache! Sorry! Keep looking!'. Another cacher wrote their name on the piece of paper. Their find obviously does not count.")
+            print("")
+            print("Possible commands: 'Back' to go back to ground zero.")
+            print("")
+
+            answer = input("Enter command: ")
+            if answer == 'Back' or answer == 'back':
+                room = "cache2Base"
+
+            else:
+                print("~~~~")
+                print("Invalid command.")     
+        else:
+            print("~~~~")
+            print("Invalid command.")    
     
     #Cache 2 Ammo Can
     if room == "cache2Ammo":
         print("~~~~")
-        print("You inspect the bush and you find an ammo can.")
+        print("You inspect the bush and find an ammo can.")
+        print("")
+        print("Possible commands: 'Open can' to open the ammo can.")
+        print("")
+
+        answer = input("Enter command: ")
+
+        if answer == 'Open can' or answer == 'open can':
+            print("~~~~")
+            print("You open the can and see a logbook and a variety of swag! You sign in your name, and on the front cover of the logbook, you see the number X (B=X).")
+            print("That concludes your geocaching day today. Input 'Restart' to restart the day and try to find a new cache.")
+
+            answer = input("Enter command: ")
+            if answer == "Restart" or "restart":
+                useTott = "no"
+                tott = "no"
+                room = "entrance"
+
+            else:
+                print("~~~~")
+                print("Invalid command. ")
+
+        else:
+            print("~~~~")
+            print("Invalid command.")
                     
