@@ -82,7 +82,7 @@ while game_running:
     #Car
     if room == "car":
         print("~~~~")
-        print("You walked back to your car. In the trunk are various TOTTs (Tools of the trade). Your options are a magnet, a long-grabby tool, and a 16oz water bottle. You may choose one TOTT to bring with you.")
+        print("You walked back to your car. In the trunk are various TOTTs (Tools of the trade). Your options are a magnet attached to a string, a long-grabby tool, and a 16oz water bottle. You may choose one TOTT to bring with you.")
         print("")
         print("Possible directions are back to the trail.")
         print("Possible commands: 'Take magnet' to choose the magnet, 'Take grabber' to choose the grabber, 'Take water bottle' to choose the water bottle, and 'Walk back' to move back to the trail.")
@@ -118,7 +118,7 @@ while game_running:
         print("You walk down the path. The forest leers overhead as the slight chill of the wind brushes against you. The path eventually splits into a fork.")
         print("")
         print("Possible directions are left, right, or back up the trail.")
-        print("Possible commands: 'Walk left' to walk left, 'Walk right' to walk right, 'Walk back' to walk backwards.")
+        print("Possible commands: 'Walk left' to walk left, 'Walk right' to walk right, 'Walk back' to walk back up the trail.")
         print("")
         
         answer = input("Enter command: ")
@@ -127,7 +127,7 @@ while game_running:
             room = "path2"
         elif answer == "Walk right" or answer == "walk right":
             room = "path5"
-        elif answer == "Walk backwards" or answer == "walk backwards":
+        elif answer == "Walk back" or answer == "walk back":
             room = "entrance"
         else:
             print("~~~~")
@@ -139,7 +139,7 @@ while game_running:
         print("You walk left as the path slopes downwards. You can hear an owl hoot in the distance. The path eventually splits into another fork.")
         print("")
         print("Possible directions are left, right, and back up the trail.")
-        print("Possible commands: 'Walk left' to walk left, 'Walk right' to walk right, 'Walk backwards' to walk back up the trail.")
+        print("Possible commands: 'Walk left' to walk left, 'Walk right' to walk right, 'Walk back' to walk back up the trail.")
         print("")
 
         answer = input("Enter command: ")
@@ -148,7 +148,7 @@ while game_running:
             room = "path3"
         elif answer == "Walk right" or answer == "walk right":
             room = "path4"
-        elif answer == "Walk backwards" or answer == "walk backwards":
+        elif answer == "Walk back" or answer == "walk back":
             room = "path1"
         else:
             print("~~~~")
@@ -169,7 +169,7 @@ while game_running:
             room = "cache1Base"
         elif answer == "Climb stairs" or answer == "climb stairs":
             room = "cache2Base"
-        elif answer == "Walk backwards" or answer == "walk backwards":
+        elif answer == "Walk back" or answer == "walk backw":
             room = "path2"
         else:
             print("~~~~")
@@ -344,8 +344,8 @@ while game_running:
                 
         if answer == "276":
             print("~~~~")
-            print("You input the correct code and you open the cache. You sign your name in the logbook and notice the number X written on the back of the birdhouse (A=X).")
-            print("That concludes your geocaching day today. Input 'Restart' to restart the day and try to find a new cache.")
+            print("You input the correct code and you open the cache. You sign your name in the logbook and notice the number 'X' written on the back of the birdhouse (A=X).")
+            print("That concludes your geocaching day today. Input anything to restart the day and try to find a new cache.")
             print("")
             answer = input("Enter command: ")
 
@@ -354,8 +354,9 @@ while game_running:
                 tott = "none"
                 room = "entrance"
             else:
-                print("~~~~")
-                print("Invalid command.")
+                useTott = "no"
+                tott = "none"
+                room = "entrance"
         
         elif answer == "Back" or answer == "back":
             room = "cache1Inspect"
@@ -455,18 +456,19 @@ while game_running:
 
         if answer == 'Open can' or answer == 'open can':
             print("~~~~")
-            print("You open the ammo can to see a logbook and a variety of swag! You sign in your name, and on the front cover of the logbook, you see the number X (B=X).")
-            print("That concludes your geocaching day today. Input 'Restart' to restart the day and try to find a new cache.")
+            print("You open the ammo can to see a logbook and a variety of swag! You sign in your name, and on the front cover of the logbook, you see the number 'X' (B=X).")
+            print("That concludes your geocaching day today. Input anything to restart the day and try to find a new cache.")
 
             answer = input("Enter command: ")
             if answer == "Restart" or "restart":
                 useTott = "no"
-                tott = "no"
+                tott = "none"
                 room = "entrance"
 
             else:
-                print("~~~~")
-                print("Invalid command. ")
+                usetTott = "no"
+                tott = "none"
+                room = "entrance"
 
         else:
             print("~~~~")
@@ -552,7 +554,7 @@ while game_running:
         if answer == "Buffalo" or answer == "buffalo":
             print("~~~~")
             print("You input the correct answer, and the cache's lid unlatches. You open the cache to a logbook and a couple pieces of swag. You sign in, and the screen displays the number 'X' (C=X)")
-            print("That concludes your geocaching day today. Input 'Restart' to restart the day and try to find a new cache.")
+            print("That concludes your geocaching day today. Input anything to restart the day and try to find a new cache.")
             print("")
 
             answer = input("Enter command: ")
@@ -562,9 +564,100 @@ while game_running:
                 tott = "none"
                 room = "entrance"
             else:
-                print("~~~~")
-                print("Invalid command.")
+                useTott = "no"
+                tott = "none"
+                room = "entrance"
 
         else: 
             print("~~~~")
             print("Wrong answer! Try again!")
+
+    #Cache 4
+    #Cache 4 Base
+    if room == "cache4Base":
+        print("~~~~")
+        print("You arrive at ground zero. Obvious beacons are an oak tree, a birch tree, and a stump.")
+        print("")
+        print("Possible commands: 'Inspect oak tree' to inspect the oak tree, 'Inspect birch tree' to inspect the birch tree, 'Inspect stump' to inspect the stump, 'Walk back' to walk back up the trail.")
+        print("")
+        answer = input("Enter command: ")
+
+        if answer == "Walk back" or answer == "walk back":
+            room = "path4"
+        elif answer == "Inspect oak tree" or answer == "inspect oak tree":
+            room = "cache4Tree"
+        elif answer == "Inspect birch tree" or answer == "inspect birch tree":
+            print("~~~~")
+            print("You look around the birch tree. You don't find anything of interest.")
+            print("")
+            print("Input anything to go back to ground zero.")
+            print("")
+
+            answer = input("Enter command: ")
+
+            if answer == "Hack Club is goated":
+                room = "cache4Base"
+            else:
+                room = "cache4Base"
+
+        elif answer == "inspect stump" or answer == "Inspect stump":
+            print("~~~~")
+            print("You look around the stump. You find a doodle of a dinosaur carved onto the stump, but there is nothing else of interest here.")
+            print("")
+            print("Input anything to go back to ground zero.")
+            print("")
+
+            answer = input("Enter command: ")
+            if answer == "Silly answer":
+                room = "cache4Base"
+            else:
+                room = "cache4Base"
+
+        else:
+            print("~~~~")
+            print("Invalid command")
+
+    #Cache 4 Tree
+    if room == "cache4Tree":
+        print("~~~~")
+        print("You look around the tree. Upon looking up, you spot a pill bottle hanging what looks to be 10 feet up a tree. You may be able to use a TOTT to get it out of the tree.")
+        print("")
+        print("Possible commands: 'Use TOTT' to use a TOTT, 'Walk back' to walk back up the trail.")
+
+        answer = input("Enter command: ")
+
+        if answer == "Use TOTT" and tott == "magnet" or answer == "Use Tott" and tott == "magnet" or answer == "use tott" and tott == "magnet":
+            print("~~~~")
+            print("You attempt to use the magnet, but it doesn't reach the cache.")
+        
+        elif answer == "Use TOTT" and tott == "water bottle" or answer == "Use Tott" and tott == "water bottle" or answer == "use tott" and tott == "water bottle":
+            print("~~~~")
+            print("You attempt to use the water bottle. You pour water on the ground. It doesn't help. What did you think was going to happen?")
+
+        elif answer == "Use TOTT" and tott == "grabber" or answer == "Use Tott" and tott == "grabber" or answer == "use tott" and tott == "grabber":
+            print("~~~~")
+            print("You attempt to use the grabber. The grabber reaches the cache and you pull it down. You open the cache, sign your name in the logsheet, and you notice the number 'X' written on the sheet (D=X)")
+            print("That concludes your geocaching day today. Input anything to restart the day and try to find a new cache.")
+            print("")
+            answer = input("Enter command: ")
+
+            if answer == "Woopie":
+                useTott = "no"
+                tott = "none"
+                room = "entrance"
+            
+            else: 
+                useTott = "no"
+                tott = "none"
+                room = "entrance"
+        
+        elif answer == "Use TOTT" and tott == "none" or answer == "Use Tott" and tott == "none" or answer == "use tott" and tott == "none":
+            print("~~~~")
+            print("You don't have a TOTT!")
+
+        elif answer == "Walk back" or answer == "walk back":
+            room = "path4"
+
+        else:
+            print("~~~~")
+            print("Invalid command")
