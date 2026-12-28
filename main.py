@@ -441,6 +441,7 @@ while game_running:
         else:
             print("~~~~")
             print("Invalid command.")    
+            
     
     #Cache 2 Ammo Can
     if room == "cache2Ammo":
@@ -454,7 +455,7 @@ while game_running:
 
         if answer == 'Open can' or answer == 'open can':
             print("~~~~")
-            print("You open the can and see a logbook and a variety of swag! You sign in your name, and on the front cover of the logbook, you see the number X (B=X).")
+            print("You open the ammo can to see a logbook and a variety of swag! You sign in your name, and on the front cover of the logbook, you see the number X (B=X).")
             print("That concludes your geocaching day today. Input 'Restart' to restart the day and try to find a new cache.")
 
             answer = input("Enter command: ")
@@ -470,4 +471,100 @@ while game_running:
         else:
             print("~~~~")
             print("Invalid command.")
-                    
+
+    #Cache 3
+    #Cache 3 Base                
+    if room == "cache3Base":
+        print("~~~~")
+        print("You arrive at ground zero. Obvious beacons are a fallen log, a stump, and a bush.")
+        print("")
+        print("Possible commands: 'Inspect log' to inspect the fallen log, 'Inspect stump' to inspect the stump, 'Inspect bush' to inspect the bush, 'Walk back' to walk back up the trail.")
+        print("")
+
+        answer = input("Enter command: ")
+
+        if answer == 'Inspect log' or answer == "inspect log":
+            print("~~~~")
+            print("You look around the fallen log. You find a candy wrapper, but there is nothing of interest for you.")
+            print("")
+            print("Input anything to continue back to ground zero.")
+            print("")
+            answerA = input("Enter command: ")
+
+            if answerA == 'Back' or answerA == 'back':
+                room = "cache3Base"
+            else:
+                room = "cache3Base"
+ 
+        elif answer == 'Inspect stump' or answer == "inspect stump":
+            print("~~~~")
+            print("You look around the stump. You find nothing of interest.")
+            print("")
+            print("Input anything to continue.")
+            print("")
+
+            answer = input("Enter command: ")
+            if answer == "americanizedbeef":
+                room = 'cache3Base'
+            else:
+                room = "cache3Base"
+
+        elif answer == "walk back" or answer == 'Walk back':
+            room = "path4"
+
+        elif answer == "Inspect bush" or answer == "inspect bush":
+            room = "cache3Box"
+
+        else:
+            print("~~~~")
+            print("Invalid command.")
+
+    #Cache 3 Box
+    if room == "cache3Box":
+        print("~~~~")
+        print("You look around the bush. You find a wooden box with a small LED screen, a small keyboard, and a button labed 'turn on'")
+        print("")
+        print("Possible commands: 'Push button' to turn the cache on, 'Walk back' to walk back up the path.")
+        print("")
+
+        answer = input("Enter command: ")
+        if answer == 'Walk back' or answer == "walk back":
+            room = "cache3Base"
+
+        if answer == "Push button" or answer == "push button":
+            room = "cache3Screen"
+
+        else:
+            print("~~~~")
+            print("Invalid command.")
+
+    if room == "cache3Screen":
+        print("~~~~")
+        print("The cache lights up as the screen displays the following:")
+        print("Unscramble the following word to open the cache:")
+        print("FABLUFO")
+        print("")
+        print("Possible commands: Input the unscrambled word.")
+        print("")
+
+        answer = input("Enter command: ")
+            
+        if answer == "Buffalo" or answer == "buffalo":
+            print("~~~~")
+            print("You input the correct answer, and the cache's lid unlatches. You open the cache to a logbook and a couple pieces of swag. You sign in, and the screen displays the number 'X' (C=X)")
+            print("That concludes your geocaching day today. Input 'Restart' to restart the day and try to find a new cache.")
+            print("")
+
+            answer = input("Enter command: ")
+
+            if answer == "restart" or answer == "Restart":
+                useTott = "no"
+                tott = "none"
+                room = "entrance"
+            else:
+                print("~~~~")
+                print("Invalid command.")
+
+        else: 
+            print("~~~~")
+            print("Wrong answer! Try again!")
