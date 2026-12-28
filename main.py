@@ -661,3 +661,100 @@ while game_running:
         else:
             print("~~~~")
             print("Invalid command")
+
+    #Cache 5
+    #Cache 5 Base
+    if room == "cache5Base":
+        print("~~~~")
+        print("You arrive at ground zero. Obvious beacons are a tree, a fence, and a signpost.")
+        print("")
+        print("Possible Commands: 'Inspect tree' to inspect the tree, 'Inspect fence' to inspect the fence, 'Inspect signpost' to inspect the signpost, 'Walk back' to walk back up the trail.")
+        print("")
+
+        answer = input("Enter command: ")
+
+        if answer == "Inspect tree" or answer == "inspect tree":
+            print("~~~~")
+            print("You inspect the tree. You find nothing of interest.")
+            print("")
+            print("Input anything to go back to ground zero.")
+            print("")
+
+            answer = input("Enter command: ")
+
+            if answer == "res":
+                room = "cache5Base"
+            else:
+                room = "cache5Base"
+
+        elif answer == "Inspect fence" or answer == "inspect fence":
+            print("~~~~")
+            print("You inspect the fence. You find nothing of interest.")
+            print("")
+            print("Input anything to go back to ground zero.")
+            print("")
+
+            answer = input("Enter command: ")
+
+            if answer == "Michael Vsauce":
+                room = "cache5Base"
+            else:
+                room = "cache5Base"
+        
+        elif answer == "Inspect signpost" or answer == "inspect signpost":
+            room = "cache5Sign"
+            
+
+        elif answer == "walk back" or answer == "Walk back":
+            room = "path6"
+        
+        else:
+            print("~~~~~")
+            print("Invalid command: ")
+
+    #Cache 5 Sign
+    if room == "cache5Sign":
+        print("~~~~")
+        print("You inspect the signpost. You peak through the hole at the top of the sign. It looks like something is down there. You may be able to retreive it with a TOTT.")
+        print("")
+        print("Possible commands: 'Use TOTT' to use a TOTT, 'Walk back' to walk back up the trail.")
+        print("")
+
+        answer = input("Enter command: ")
+
+        if tott == "water bottle" and answer == "Use TOTT" or tott == "water bottle" and answer == "Use Tott" or tott == "water bottle" and answer == "use tott":
+            print("~~~~")
+            print("You attempt to pour water into the hole. Before the water level could rise, it drains out the bottom. Try a different TOTT.")
+
+        elif tott == "grabber" and answer == "Use TOTT" or tott == "grabber" and answer == "Use Tott" or tott == "grabber" and answer == "use tott":
+            print("~~~~")
+            print("You attempt to use the grabber. The head is too large to fit into the hole. Try a different TOTT.")
+
+        elif tott == "magnet" and answer == "Use TOTT" or tott == "magnet" and answer == "Use Tott" or tott == "magnet" and answer == "use tott":
+            print("~~~~")
+            print("You attempt to use the magnet. You put it into the hole, and you feel something magnetize to its end. You pull the magnet up, and the cache comes up with it. You open it and sign your name in the logbook, and you note the number 'X' on the logbook's cover (E=X)")
+            print("That concludes your geocaching day today. Input anything to restart the day and try to find a new cache.")
+            print("")
+
+            answer = input("Enter command: ")
+            if answer == "Restarty-Marty":
+                useTott = "no"
+                tott = "none"
+                room = "entrance"
+
+            else:
+                useTott = "no"
+                tott = "none"
+                room = "entrance"
+
+        elif tott == "none" and answer == "Use TOTT" or tott == "none" and answer == "Use Tott" or tott == "none" and answer == "use tott":
+            print("~~~~")
+            print("You don't have a TOTT!")
+
+        elif answer == "walk back" or "Walk back":
+            room = "path6"
+        
+        else:
+            room = "cache5Sign"
+            print("~~~~")
+            print("Invalid command.")
