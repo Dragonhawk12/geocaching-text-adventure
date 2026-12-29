@@ -2,6 +2,7 @@
 room = "menu"
 tott = "none"
 useTott = "no"
+nuts = 3
 game_running = True
 
 while game_running:
@@ -493,7 +494,7 @@ while game_running:
 
         if answer == 'Inspect log' or answer == "inspect log":
             print("~~~~")
-            print("You look around the fallen log. You find a candy wrapper, but there is nothing of interest for you.")
+            print("You inspect the fallen log. You find a candy wrapper, but there is nothing of interest for you.")
             print("")
             print("Input anything to continue back to ground zero.")
             print("")
@@ -506,7 +507,7 @@ while game_running:
  
         elif answer == 'Inspect stump' or answer == "inspect stump":
             print("~~~~")
-            print("You look around the stump. You find nothing of interest.")
+            print("You inspect the stump. You find nothing of interest.")
             print("")
             print("Input anything to continue.")
             print("")
@@ -530,7 +531,7 @@ while game_running:
     #Cache 3 Box
     if room == "cache3Box":
         print("~~~~")
-        print("You look around the bush. You find a wooden box with a small LED screen, a small keyboard, and a button labed 'turn on'")
+        print("You inspect the bush. You find a wooden box with a small LED screen, a small keyboard, and a button labed 'turn on'.")
         print("")
         print("Possible commands: 'Push button' to turn the cache on, 'Walk back' to walk back up the path.")
         print("")
@@ -539,7 +540,7 @@ while game_running:
         if answer == 'Walk back' or answer == "walk back":
             room = "cache3Base"
 
-        if answer == "Push button" or answer == "push button":
+        elif answer == "Push button" or answer == "push button":
             room = "cache3Screen"
 
         else:
@@ -594,7 +595,7 @@ while game_running:
             room = "cache4Tree"
         elif answer == "Inspect birch tree" or answer == "inspect birch tree":
             print("~~~~")
-            print("You look around the birch tree. You don't find anything of interest.")
+            print("You inspect the birch tree. You don't find anything of interest.")
             print("")
             print("Input anything to go back to ground zero.")
             print("")
@@ -608,7 +609,7 @@ while game_running:
 
         elif answer == "inspect stump" or answer == "Inspect stump":
             print("~~~~")
-            print("You look around the stump. You find a doodle of a dinosaur carved onto the stump, but there is nothing else of interest here.")
+            print("You inspect the stump. You find a doodle of a dinosaur carved onto the stump, but there is nothing else of interest here.")
             print("")
             print("Input anything to go back to ground zero.")
             print("")
@@ -626,7 +627,7 @@ while game_running:
     #Cache 4 Tree
     if room == "cache4Tree":
         print("~~~~")
-        print("You look around the tree. Upon looking up, you spot a pill bottle hanging what looks to be 10 feet up a tree. You may be able to use a TOTT to get it out of the tree.")
+        print("You inspect the tree. Upon looking up, you spot a pill bottle hanging what looks to be 10 feet up a tree. You may be able to use a TOTT to get it out of the tree.")
         print("")
         print("Possible commands: 'Use TOTT' to use a TOTT, 'Walk back' to walk back up the trail.")
 
@@ -765,19 +766,110 @@ while game_running:
             print("~~~~")
             print("Invalid command.")
 
+    #Cache 6
+    #Cache 6 Base
     if room == "cache6Base":
         print("~~~~")
-        print("You arrive at ground zero. You see a fake bird house on a tree.")
+        print("You arrive at ground zero. Obvious beacons are a tree, a stump, and a bush.")
         print("")
-        print("Possible commands: 'Inspect birdhouse' to inspect the birdhouse, 'Walk back' to walk back up the trail.")
+        print("Possible commands: 'Inspect tree' to inspect the tree, 'Inspect stump' to inspect the stump, 'Inspect bush' to inspect bush, 'Walk back' to walk back up the trail.")
         print("")
 
         answer = input("Enter command: ")
 
-        if answer == "Inspect birdhouse" or answer == "inspect birdhouse":
-            print("Placeholder")
+        if answer == "Inspect tree" or answer == "inspect tree":
+            print("~~~~")
+            print("You inspect the tree. You find nothing of interest.")
+            print("")
+            print("Input anything to continue back to ground zero.")
+            print("")
+
+            answer = input("Enter command: ")
+
+            if answer == "I":
+                rooom = "cache6Base"
+            else:
+                room = "cache6Base"
+
+        elif answer == "Inspect stump" or answer == "inspect stump":
+            print("~~~~")
+            print("You inspect the stump. You find nothing of interest.")
+            print("")
+            print("Input anything to go back to ground zero.")
+            print("")
+            answer = input("Enter command: ")
+
+            if answer == "S":
+                room = "cache6Base"
+            else:
+                room = "cache6Base"
+
+        elif answer == "Inspect bush" or answer == "inspect bush":
+            room = "cache6Box"
+
         elif answer == "Walk back" or answer == "walk back":
             room = "path6"
         else:
             print("~~~~")
             print("Invalid command.")
+
+    #Cache 6 Box
+    if room == "cache6Box":
+        print("~~~~")
+        print("You inspect the bush. You find a wooden box with a whole lot of nuts and bolts locking the box in place.")
+        print("")
+        print("Possible commands: 'Unscrew nut' to unscrew a nut, 'Walk back' to walk back up the path.")
+        print("")
+
+        answer = input("Enter command: ")
+        if answer == 'Walk back' or answer == "walk back":
+            room = "cache6Base"
+
+        elif answer == "Unscrew nut" or answer == "unscrew nut":
+            room = "cache6Nuts"
+
+        else:
+            print("~~~~")
+            print("Invalid command.")
+
+    #Cache 6 Nuts
+    if room == "cache6Nuts":
+        print('~~~~')
+        print("You unscrew a nut")
+        print("")
+        print("Possible commands: 'Unscrew nut' to unscrew a nut. 'Walk back' to walk back.")
+        print("")
+
+        answer = input("Enter command: ")
+
+        if answer == "Unscrew nut" or answer == "unscrew nut":
+            nuts -= 1
+            print("~~~~")
+            print("There are " + str(nuts) + " nuts remaining.")
+        elif answer == "walk back" or answer == "Walk back":
+            nuts = 20
+            room = "cache6Base"
+        else:
+            print("~~~~")
+            print("Invalid command.")
+
+    #Cache 6 Opened
+    if nuts == 0:
+        print("~~~~")
+        print("You unscrew the last nut, and you open the box. There is a small logsheet and you sign your name in. On the logsheet is the number 'X' (F=X).")
+        print("That concludes your geocaching day today. Input anything to restart the day and try to find a new cache.")
+        print("")
+
+        answer = input("Enter command: ")
+
+        if answer == "nuts":
+            nuts = 20
+            useTott = "no"
+            tott = "none"
+            room = "entrance"
+
+        else:
+            nuts = 20
+            useTott = "no"
+            tott = "none"
+            room = "entrance"
