@@ -30,7 +30,7 @@ while game_running:
         print("~~~~")
         print("Credits:")
         print("Game made by: Dragonhawk12/TeamWowza2023")
-        print("Based off: Hack Club's Folktale. Made for Hack Club's Voyage")
+        print("Build upon from: Hack Club's Folktale (https://folktale.hackclub.com/). Made for Hack Club's Voyage (https://voyage.hackclub.com/).")
         print("Playtested by: XXXX")
 
         answer = input("Type 'menu' to go back to the menu: ")
@@ -49,6 +49,12 @@ while game_running:
         print("")
         print("Your goal:")
         print("This game has 8 geocaches total. Each ending will provide you a number in the coordinates. Find all the caches, get all the numbers to the coordinates.")
+        print("")
+        print("Terminology:")
+        print("Logbook: A physical record of everyone who has found a geocache.")
+        print("TOTT (Tool of the trade): an acronym for any of the tools that someone might use to search for, retrieve, find, or log a geocache.")
+        print("Beacon: Obvious hiding spots for a geocache near ground zero.")
+        print("Ground zero: The point where your GPS device shows that you have reached the geocache location.")
         print("")
         print("Possible commands: 'Menu' to go back to the menu.")
 
@@ -756,5 +762,22 @@ while game_running:
         
         else:
             room = "cache5Sign"
+            print("~~~~")
+            print("Invalid command.")
+
+    if room == "cache6Base":
+        print("~~~~")
+        print("You arrive at ground zero. You see a fake bird house on a tree.")
+        print("")
+        print("Possible commands: 'Inspect birdhouse' to inspect the birdhouse, 'Walk back' to walk back up the trail.")
+        print("")
+
+        answer = input("Enter command: ")
+
+        if answer == "Inspect birdhouse" or answer == "inspect birdhouse":
+            print("Placeholder")
+        elif answer == "Walk back" or answer == "walk back":
+            room = "path6"
+        else:
             print("~~~~")
             print("Invalid command.")
